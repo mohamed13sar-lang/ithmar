@@ -142,3 +142,38 @@ h1 { font-size: clamp(44px, 5.8vw, 78px); line-height: 1.05; letter-spacing: -.0
   .digit-card { width: 52px; height: 62px; }
   .digits { font-size: 27px; }
 }
+
+.landing {
+  background: var(--surface) url('/ithmar-landing-background.jpeg') center / cover no-repeat;
+}
+
+@media (min-width: 701px) {
+  .landing { background-size: 100% 100%; }
+  .hero { flex: 1; min-height: 100svh; align-items: center; justify-content: center; }
+  .hero-copy { margin: 0; padding: 48px 0; text-align: center; }
+  .hero-copy > :is(.eyebrow, h1, .description), .side-note, .hero-index,
+  .header-right, .footer-left, .copyright { display: none; }
+  .countdown-block { margin-top: 0; }
+  .header, .footer {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    height: auto;
+    min-height: 0;
+    border: 0;
+    pointer-events: none;
+    animation: none;
+  }
+  .brand, .official-link {
+    position: absolute;
+    pointer-events: auto;
+    opacity: 0;
+  }
+  .brand { top: 2%; left: 6.4%; width: 9.5%; height: 7%; }
+  .official-link { top: 93.5%; left: 53%; width: 7%; height: 4%; }
+  .brand:focus-visible, .official-link:focus-visible {
+    opacity: 1;
+    outline: 2px solid var(--ink);
+    background: var(--surface);
+  }
+}
