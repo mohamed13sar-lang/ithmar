@@ -17,16 +17,36 @@ body { margin: 0; color: #3f4345; font-family: 'DM Sans', sans-serif; }
 .official-link { top: 93.5%; left: 53%; width: 7%; height: 4%; white-space: nowrap; }
 .languages { position: absolute; top: 5%; right: 8%; display: flex; gap: clamp(12px, 1.5vw, 24px); }
 .languages button { color: #686c6e; font-size: clamp(12px, 1vw, 18px); letter-spacing: .06em; }
-.languages button:hover { color: #176d83; }
+.languages button:hover, .languages button[aria-pressed='true'] { color: #176d83; }
+.languages button[aria-pressed='true'] { text-decoration: underline; text-underline-offset: .3em; }
+.maintenance::before {
+  content: '';
+  position: absolute;
+  top: 24%;
+  left: 11.4%;
+  width: 15%;
+  height: 3%;
+  background: #fefefe;
+  pointer-events: none;
+}
+.location {
+  position: absolute;
+  top: 24.4%;
+  inset-inline-start: 10.3%;
+  color: #686c6e;
+  font-size: clamp(11px, 1vw, 18px);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
 .maintenance h1 {
   position: absolute;
   top: 38.5%;
-  left: 7.2%;
+  inset-inline-start: 7.2%;
   margin: 0;
   display: flex;
   flex-direction: column;
   gap: 0;
-  padding-left: 3.1vw;
+  padding-inline-start: 3.1vw;
   font-size: clamp(30px, 4.05vw, 86px);
   font-weight: 500;
   line-height: 1.06;
@@ -36,15 +56,17 @@ body { margin: 0; color: #3f4345; font-family: 'DM Sans', sans-serif; }
 .maintenance h1::before {
   content: '';
   position: absolute;
-  inset: .12em auto .11em 0;
+  inset-block: .12em .11em;
+  inset-inline-start: 0;
   width: .25em;
   background: #a9783b;
 }
-.maintenance h1[dir='rtl'] {
+.maintenance[dir='rtl'] :is(h1, .location, .contact) {
   font-family: 'Noto Sans Arabic', sans-serif;
+  letter-spacing: normal;
+}
+.maintenance[dir='rtl'] h1 {
   line-height: 1.45;
-  letter-spacing: 0;
-  text-align: right;
 }
 .contact {
   position: absolute;
@@ -70,7 +92,12 @@ body { margin: 0; color: #3f4345; font-family: 'DM Sans', sans-serif; }
   .brand { top: 4%; left: 6%; width: 112px; height: auto; }
   .brand img { visibility: visible; padding: 6px; border-radius: 3px; background: #757575; }
   .languages { top: 5%; right: 6%; }
-  .maintenance h1 { left: 6%; right: 5%; padding-left: 6%; font-size: clamp(23px, 6vw, 40px); }
+  .maintenance::before {
+    left: calc(50% - max(70svh, 357px));
+    width: max(27.2svh, 139px);
+  }
+  .location { inset-inline-start: 6%; }
+  .maintenance h1 { inset-inline: 6% 5%; padding-inline-start: 6%; font-size: clamp(23px, 6vw, 40px); }
   .contact { top: 67%; }
   .official-link { top: auto; bottom: 4%; left: 6%; width: auto; height: auto; color: #43494c; font-size: 10px; }
 }
