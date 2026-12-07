@@ -75,12 +75,62 @@ body { margin: 0; color: #3f4345; font-family: 'DM Sans', sans-serif; }
   white-space: nowrap;
 }
 .contact:hover { background: #e8f1f6; }
-.maintenance a:focus-visible, .languages button:focus-visible { outline: 2px solid #146d86; outline-offset: 4px; }
+.maintenance :is(a, button, input, textarea):focus-visible { outline: 2px solid #146d86; outline-offset: 4px; }
+
+.contact-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(32rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  overflow: auto;
+  padding: clamp(1.25rem, 5vw, 2.25rem);
+  border: 1px solid #c8d3de;
+  border-radius: 1rem;
+  background: #fff;
+  color: #3f4345;
+  box-shadow: 0 12px 40px #3f434540;
+}
+.contact-dialog::backdrop { background: #3f434570; }
+.contact-dialog h2 {
+  margin: 0 0 1rem;
+  padding-inline: .65rem 2rem;
+  border-inline-start: 4px solid #a9783b;
+  color: #146d86;
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+.contact-close { position: absolute; top: .75rem; inset-inline-end: 1rem; padding: .25rem .5rem; font-size: 1.5rem; }
+.contact-dialog form, .contact-dialog label { display: grid; gap: .5rem; }
+.contact-dialog form { gap: .9rem; }
+.contact-dialog :is(input, textarea) {
+  width: 100%;
+  padding: .6rem .75rem;
+  border: 1px solid #8e9ead;
+  border-radius: .4rem;
+  background: #fff;
+}
+.contact-dialog textarea { resize: vertical; }
+.contact-dialog .contact-trap { display: none; }
+.contact-submit {
+  justify-self: start;
+  border: 1px solid #8e9ead;
+  border-radius: 999px;
+  padding: .45rem 1.2rem;
+  color: #146d86;
+  background: #e8f1f6;
+}
+.contact-submit:disabled { opacity: .65; }
+.contact-actions { display: flex; flex-wrap: wrap; gap: .65rem; }
+.contact-report { background: #fff; }
+.contact-report-hint { font-size: .875rem; color: #535b60; }
+.contact-dialog [role='status']:empty { display: none; }
+.maintenance[dir='rtl'] .contact-dialog { font-family: 'Noto Sans Arabic', sans-serif; }
 
 @media (max-width: 700px) {
   .maintenance { min-height: max(100svh, 510px); background-size: auto 100%; }
   .brand { top: 4%; left: 6%; width: 112px; height: auto; }
-  .brand img { visibility: visible; padding: 6px; border-radius: 3px; background: #757575; }
+  .brand img { visibility: visible; filter: brightness(.45); }
   .languages { top: 5%; right: 6%; }
   .location { inset-inline-start: 6%; }
   .maintenance h1 { inset-inline: 6% 5%; padding-inline-start: 6%; font-size: clamp(23px, 6vw, 40px); }
