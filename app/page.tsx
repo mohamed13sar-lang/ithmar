@@ -1,6 +1,7 @@
 ﻿'use client';
 
 import { type FormEvent, useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 
 const copy = {
   fr: {
@@ -10,7 +11,7 @@ const copy = {
     contact: 'Nous contacter',
     language: 'Langue',
     report: 'Signaler',
-    reportHint: 'Pour un signalement anonyme, saisissez votre message puis cliquez sur « Signaler ». Seul le message sera transmis.',
+    reportTitle: 'Signalement anonyme',
     form: { name: 'Nom', email: 'Adresse e-mail', message: 'Message', send: 'Envoyer', sending: 'Envoi…', close: 'Fermer', success: 'Votre message a été envoyé.', error: 'L’envoi a échoué. Veuillez réessayer.' },
   },
   en: {
@@ -20,7 +21,7 @@ const copy = {
     contact: 'Contact us',
     language: 'Language',
     report: 'Report',
-    reportHint: 'To report anonymously, enter your message and select “Report”. Only your message will be sent.',
+    reportTitle: 'Anonymous report',
     form: { name: 'Name', email: 'Email address', message: 'Message', send: 'Send', sending: 'Sending…', close: 'Close', success: 'Your message has been sent.', error: 'Your message could not be sent. Please try again.' },
   },
   ar: {
@@ -30,7 +31,7 @@ const copy = {
     contact: 'اتصلوا بنا',
     language: 'اللغة',
     report: 'إبلاغ',
-    reportHint: 'للإبلاغ دون الكشف عن هويتك، اكتب رسالتك واضغط على «إبلاغ». سيتم إرسال الرسالة فقط.',
+    reportTitle: 'بلاغ مجهول الهوية',
     form: { name: 'الاسم', email: 'البريد الإلكتروني', message: 'الرسالة', send: 'إرسال', sending: 'جارٍ الإرسال…', close: 'إغلاق', success: 'تم إرسال رسالتك.', error: 'تعذّر إرسال رسالتك. يُرجى المحاولة مرة أخرى.' },
   },
 } as const;
@@ -44,7 +45,17 @@ export default function Home() {
   const content = copy[language];
   const direction = language === 'ar' ? 'rtl' : 'ltr';
   const dialog = useRef<HTMLDialogElement>(null);
+  const [mode, setMode] = useState<'contact' | 'report'>('contact');
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
+
+  function openForm(nextMode: typeof mode) {
+    flushSync(() => {
+      setMode(nextMode);
+      setStatus('idle');
+    });
+    dialog.current?.showModal();
+    if (nextMode === 'report') dialog.current?.querySelector('textarea')?.focus();
+  }
 
   async function sendMessage(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -52,12 +63,7 @@ export default function Home() {
 
     const form = event.currentTarget;
     const data = new FormData(form);
-    const submitter = (event.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null;
-    const isReport = submitter?.value === 'report';
-    const messageField = form.elements.namedItem('message') as HTMLTextAreaElement;
-    if (isReport && !messageField.reportValidity()) return;
-
-    const payload = isReport
+    const payload = mode === 'report'
       ? { kind: 'report', message: data.get('message'), website: data.get('website') }
       : Object.fromEntries(data);
     setStatus('sending');
@@ -104,22 +110,27 @@ export default function Home() {
       <h1>
         {content.title.map((line) => <span key={line}>{line}</span>)}
       </h1>
-      <button className="contact" type="button" aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>
-        {content.contact}
-      </button>
+      <div className="contact-actions">
+        <button className="contact" type="button" aria-haspopup="dialog" disabled={status === 'sending'} onClick={() => openForm('contact')}>
+          {content.contact}
+        </button>
+        <button className="contact" type="button" aria-haspopup="dialog" disabled={status === 'sending'} onClick={() => openForm('report')}>
+          {content.report}
+        </button>
+      </div>
       <dialog ref={dialog} className="contact-dialog" aria-labelledby="contact-title">
         <button className="contact-close" type="button" aria-label={content.form.close} onClick={() => dialog.current?.close()}>×</button>
-        <h2 id="contact-title">{content.contact}</h2>
-        <form onSubmit={sendMessage}>
-          <label>{content.form.name}<input name="name" autoComplete="name" maxLength={120} required /></label>
-          <label>{content.form.email}<input name="email" type="email" autoComplete="email" dir="ltr" maxLength={254} required /></label>
+        <h2 id="contact-title">{mode === 'report' ? content.reportTitle : content.contact}</h2>
+        <form key={mode} onSubmit={sendMessage}>
+          {mode === 'contact' && (
+            <>
+              <label>{content.form.name}<input name="name" autoComplete="name" maxLength={120} required /></label>
+              <label>{content.form.email}<input name="email" type="email" autoComplete="email" dir="ltr" maxLength={254} required /></label>
+            </>
+          )}
           <label>{content.form.message}<textarea name="message" rows={5} maxLength={4000} required /></label>
           <input className="contact-trap" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-          <p id="report-hint" className="contact-report-hint">{content.reportHint}</p>
-          <div className="contact-actions">
-            <button className="contact-submit" type="submit" disabled={status === 'sending'}>{content.form.send}</button>
-            <button className="contact-submit contact-report" type="submit" value="report" formNoValidate aria-describedby="report-hint" disabled={status === 'sending'}>{content.report}</button>
-          </div>
+          <button className="contact-submit" type="submit" disabled={status === 'sending'}>{content.form.send}</button>
           <p role="status">{status === 'sending' && content.form.sending}{status === 'success' && content.form.success}{status === 'error' && content.form.error}</p>
         </form>
       </dialog>
