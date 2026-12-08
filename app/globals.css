@@ -122,18 +122,21 @@ body { margin: 0; color: #3f4345; font-family: 'DM Sans', sans-serif; }
 .contact-dialog [role='status']:empty { display: none; }
 .maintenance[dir='rtl'] .contact-dialog { font-family: 'Noto Sans Arabic', sans-serif; }
 
-@media (max-aspect-ratio: 3/2), (max-width: 700px) {
-  .maintenance { background-position: right center; }
+@media (max-aspect-ratio: 3/2), (max-width: 1100px) {
+  .maintenance {
+    background-position: right center;
+    background-size: auto max(100%, 66.67vw);
+  }
   .brand {
     top: 4%;
     left: 6%;
-    width: clamp(112px, 13vw, 180px);
+    width: clamp(112px, 16vw, 200px);
     height: auto;
-    aspect-ratio: 640 / 240;
-    /* Show the logo at (440, 95) in the 6860 × 3782 artwork. */
-    background: var(--maintenance-artwork) 7.074% 2.682% / 1071.875% 1575.833% no-repeat;
-    /* Bring the pale crop to white so multiply leaves the page backdrop visible. */
-    filter: brightness(1.08) contrast(1.2);
+    aspect-ratio: 700 / 260;
+    /* Crop from (425, 90), with room around the thin CAPITAL lettering. */
+    background: var(--maintenance-artwork) 6.899% 2.555% / 980% 1454.615% no-repeat;
+    /* Whiten the pale crop while keeping thin dark strokes visible. */
+    filter: contrast(1.35);
     mix-blend-mode: multiply;
   }
 }
