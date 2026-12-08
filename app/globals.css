@@ -12,7 +12,7 @@ body { margin: 0; color: #3f4345; font-family: 'DM Sans', sans-serif; }
   --maintenance-artwork: url('/ithmar-maintenance-background.png');
   background: #fff var(--maintenance-artwork) left top / cover no-repeat;
 }
-.brand { position: absolute; top: 3%; left: 6.5%; width: 9.2%; height: 5.5%; }
+.brand { position: absolute; top: 24px; left: 40px; width: 160px; height: auto; display: block; }
 .languages { position: absolute; top: 5%; right: 8%; display: flex; gap: clamp(12px, 1.5vw, 24px); }
 .languages button { color: #686c6e; font-size: clamp(12px, 1vw, 18px); letter-spacing: .06em; }
 .languages button:hover, .languages button[aria-pressed='true'] { color: #176d83; }
@@ -127,28 +127,11 @@ body { margin: 0; color: #3f4345; font-family: 'DM Sans', sans-serif; }
     background-position: right center;
     background-size: auto max(100%, 66.67vw);
   }
-  .brand {
-    top: 4%;
-    left: 6%;
-    width: clamp(112px, 16vw, 200px);
-    height: auto;
-    aspect-ratio: 2429 / 827;
-  }
-  .brand::before, .brand::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: url('/ithmar-logo.png') center / contain no-repeat;
-  }
-  .brand::before { filter: brightness(.38); }
-  .brand::after {
-    /* Restore the original gold accent over the darkened lettering. */
-    clip-path: inset(0 18.4% 56.8% 67.9%);
-  }
 }
 
 @media (max-width: 700px) {
   .maintenance { min-height: max(100svh, 510px); }
+  .brand { left: 24px; width: 130px; }
   .languages { top: 5%; right: 6%; }
   .location { inset-inline-start: 6%; }
   .maintenance h1 { inset-inline: 6% 5%; padding-inline-start: 6%; font-size: clamp(23px, 6vw, 40px); }

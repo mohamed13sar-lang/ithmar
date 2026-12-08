@@ -1,5 +1,6 @@
 ﻿'use client';
 
+import Image from 'next/image';
 import { type FormEvent, useEffect, useRef, useState } from 'react';
 
 const copy = {
@@ -73,7 +74,15 @@ export default function Home() {
 
   return (
     <main className="maintenance" lang={language} dir={direction}>
-      <div className="brand" role="img" aria-label={content.brand} />
+      <Image
+        className="brand"
+        src="/logo-ithmar.png"
+        alt={content.brand}
+        width={1600}
+        height={537}
+        sizes="(max-width: 700px) 130px, 160px"
+        priority
+      />
       <nav className="languages" aria-label={content.language} dir="ltr">
         {languages.map((option) => (
           <button
