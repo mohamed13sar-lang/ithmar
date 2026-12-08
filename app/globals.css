@@ -132,12 +132,18 @@ body { margin: 0; color: #3f4345; font-family: 'DM Sans', sans-serif; }
     left: 6%;
     width: clamp(112px, 16vw, 200px);
     height: auto;
-    aspect-ratio: 700 / 260;
-    /* Crop from (425, 90), with room around the thin CAPITAL lettering. */
-    background: var(--maintenance-artwork) 6.899% 2.555% / 980% 1454.615% no-repeat;
-    /* Whiten the pale crop while keeping thin dark strokes visible. */
-    filter: contrast(1.35);
-    mix-blend-mode: multiply;
+    aspect-ratio: 2429 / 827;
+  }
+  .brand::before, .brand::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('/ithmar-logo.png') center / contain no-repeat;
+  }
+  .brand::before { filter: brightness(.38); }
+  .brand::after {
+    /* Restore the original gold accent over the darkened lettering. */
+    clip-path: inset(0 18.4% 56.8% 67.9%);
   }
 }
 
