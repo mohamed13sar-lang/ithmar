@@ -9,12 +9,10 @@ body { margin: 0; color: #3f4345; font-family: 'DM Sans', sans-serif; }
 .maintenance {
   position: relative;
   min-height: max(100svh, 48vw);
-  background: #fff url('/ithmar-maintenance-background.png') center / 100% 100% no-repeat;
+  --maintenance-artwork: url('/ithmar-maintenance-background.png');
+  background: #fff var(--maintenance-artwork) center / 100% 100% no-repeat;
 }
-.brand, .official-link { position: absolute; }
-.brand { top: 3%; left: 6.5%; width: 9.2%; height: 5.5%; }
-.brand img { width: 100%; visibility: hidden; }
-.official-link { top: 93.5%; left: 6.5%; color: #43494c; font-size: clamp(10px, 1vw, 18px); white-space: nowrap; }
+.brand { position: absolute; top: 3%; left: 6.5%; width: 9.2%; height: 5.5%; }
 .languages { position: absolute; top: 5%; right: 8%; display: flex; gap: clamp(12px, 1.5vw, 24px); }
 .languages button { color: #686c6e; font-size: clamp(12px, 1vw, 18px); letter-spacing: .06em; }
 .languages button:hover, .languages button[aria-pressed='true'] { color: #176d83; }
@@ -58,19 +56,11 @@ body { margin: 0; color: #3f4345; font-family: 'DM Sans', sans-serif; }
 .maintenance[dir='rtl'] h1 {
   line-height: 1.45;
 }
-.contact-actions {
+.contact {
   position: absolute;
   top: 71.6%;
   left: 50%;
   transform: translateX(-50%);
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: .65rem;
-  width: max-content;
-  max-width: 90%;
-}
-.contact {
   padding: .44em 1.05em;
   border: 1px solid #8e9ead;
   border-radius: 999px;
@@ -134,11 +124,20 @@ body { margin: 0; color: #3f4345; font-family: 'DM Sans', sans-serif; }
 
 @media (max-width: 700px) {
   .maintenance { min-height: max(100svh, 510px); background-size: auto 100%; }
-  .brand { top: 4%; left: 6%; width: 112px; height: auto; }
-  .brand img { visibility: visible; filter: brightness(.45); }
+  .brand {
+    top: 4%;
+    left: 6%;
+    width: 112px;
+    height: auto;
+    aspect-ratio: 640 / 240;
+    /* Show the logo at (440, 95) in the 6860 × 3782 artwork. */
+    background: var(--maintenance-artwork) 7.074% 2.682% / 1071.875% 1575.833% no-repeat;
+    mask-image: linear-gradient(to right, transparent, #000 2%, #000 98%, transparent),
+      linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent);
+    mask-composite: intersect;
+  }
   .languages { top: 5%; right: 6%; }
   .location { inset-inline-start: 6%; }
   .maintenance h1 { inset-inline: 6% 5%; padding-inline-start: 6%; font-size: clamp(23px, 6vw, 40px); }
-  .contact-actions { top: 67%; }
-  .official-link { top: auto; bottom: 4%; left: 6%; font-size: 10px; }
+  .contact { top: 67%; }
 }
